@@ -1,0 +1,12 @@
+
+### Tutte le opere nel catalogo
+GET http://localhost:3001/api/opere
+
+### Opera con ID 2
+GET http://localhost:3001/api/opere/2
+
+### PUT - aggiunge una opera al catalogo
+POST http://localhost:3001/api/opere
+Content-Type: application/json
+
+{"titolo": "Capasa da olio", "tecnica": "Terracotta invetriata"}
