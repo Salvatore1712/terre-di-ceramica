@@ -1,12 +1,21 @@
 //import di express
 const express = require("express")
-const { route } = require("./routes/opere")
-const router = require("./routes/opere")
+const session = require("express-session")
+const db = require("./db/database")
 
 //*** IL SERVER di Terre-di-Ceramica
 const app = express()
-//express.json per la lettura del corpo delle richieste
-app.use(express.json())
+const PORT = 3001
+
+app.use(express.json()) //express.json per la lettura del corpo delle richieste
+
+
+app.use( session({
+    secret: process.env.SESSION_SECRET, //firma il coockie
+    resave: false, //nn modifica la sessione
+    saveUninitialized: false, // no sessioni vuote
+    cookie: {httpOnly:true, maxAge: 1000*60*60*2} // solo 2 ore
+}))
 
 // Middleware di logger richieste
 app.use("/", (req, res, next)=> {
@@ -15,53 +24,22 @@ app.use("/", (req, res, next)=> {
 })
 
 // *** ROUTER PER LE ROTTE su OPERE
-app.use("/api/opere", require("./routes/opere"))
-
-// *** DATI DI ESEMPIO
-const opere = [
-    {id:1, titolo:"Pumo tradizionale", tecnica:"Maiolica smaltata"},
-    {id:2, titolo:"Testa di donna", tecnica:"Maiolica dipinta a mano"}
-]
-
-
-// GET tutte le opere
-app.get("/api/opere", (req, res) => {
-    res.json(opere)
-})
-
-// GET una sola opera per ID
-app.get("/api/opere/:id", (req, res) => {
-    const opera = opere.find( op => op.id === Number(req.params.id))
-    if(!opera) {
-        return res.status(404).json({errore: "Opera non trovata"})
-    }
-    res.json(opera)
-})
-
-// POST aggiunge una opera al catalogo
-app.post("/api/opere", (req, res) => {
-    const {titolo, tecnica} = req.body
-    if(!titolo || !tecnica){
-        return res.status(400).json({errore: "Titolo e tecnica obbligatori"})
-    }
-    const operaNuova = {id:opere.length + 1, titolo, tecnica}
-    opere.push(operaNuova)
-    res.status(201).json(operaNuova)
-})
+// TBD
+app.use("/api/auth", require("./routes/auth"))
 
 // *** Middleware per errori imprevisti
 // Nessuna rotta ha risposto
 app.use((req, res) => {
     res.status(400).json({errore: "Risorsa non trovata"})
 })
-
 // *** Middleware per errore server
 app.use((err, req, res, next) => {
     console.error(err)
     res.status(500).json({errore:"Errore interno del server"})
 })
 
+
 //Accende il server e lo mette in ascolto sulla porta 3001
-app.listen(3001, ()=> {
+app.listen(PORT, ()=> {
     console.log(`Server in ascolto sulla porta 3001`)
 })

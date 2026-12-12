@@ -25,7 +25,7 @@ async function seed() {
     }
     await conn.query(`SET FOREIGN_KEY_CHECKS = 1`)
 
-    // Popolamento delle tabelle con dati di esempio passati tramite array contro SQL Injection
+    // Popolamento delle tabelle con dati di esempio passati tramite array
     // 2) UTENTI: password come hash con bcrypt di node.js
     const sqlUtente = `INSERT INTO utenti (nome, cognome, email, password_hash, ruolo) VALUES (?, ?, ?, ?, ?)`
     await conn.execute(sqlUtente, ["Anna", "Lenti", "admin@ceramica.it", await bcrypt.hash("admin123", 10), "admin"])
