@@ -4,9 +4,9 @@
   "description": "terre-di-ceramica server",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "seed": "node --env-file=.env db/seed.js"
   },
   "keywords": [],
   "author": "",

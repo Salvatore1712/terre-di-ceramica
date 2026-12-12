@@ -19,15 +19,15 @@ function traGiorni(giorni, ora) {
 // 1) Svuoto le tabelle e azzero i contatori 
 async function seed() {
     const conn = await db.getConnection()
-    await conn.query("SET FOREIGN_KEY_CHECK = 0")
+    await conn.query("SET FOREIGN_KEY_CHECKS = 0")
     for (const tabella of ["feedback", "prenotazioni", "laboratori", "opere", "autori", "utenti"]) {
         await conn.query(`TRUNCATE TABLE ${tabella}`)
     }
-    await conn.query(`SET FOREIGN_KEY_CHECK = 1`)
+    await conn.query(`SET FOREIGN_KEY_CHECKS = 1`)
 
     // Popolamento delle tabelle con dati di esempio passati tramite array contro SQL Injection
     // 2) UTENTI: password come hash con bcrypt di node.js
-    const sqlUtente = `INSERT INTO utenti (nome, cognome, email, passwaord_hash, ruolo) VALUES (?, ?, ?, ?, ?)`
+    const sqlUtente = `INSERT INTO utenti (nome, cognome, email, password_hash, ruolo) VALUES (?, ?, ?, ?, ?)`
     await conn.execute(sqlUtente, ["Anna", "Lenti", "admin@ceramica.it", await bcrypt.hash("admin123", 10), "admin"])
     await conn.execute(sqlUtente, ["Mario", "Rossi", "mario@example.com", await bcrypt.hash("mario123", 10), "utente"])
     await conn.execute(sqlUtente, ["Giulia", "Bianchi", "giulia@example.com", await bcrypt.hash("giulia123", 10), "utente"])
@@ -39,7 +39,7 @@ async function seed() {
     await conn.execute(sqlAutori, ["Bottega Ionica", "Terracotte di uso quotidiano: capase, brocche e piatti"])
 
     // 4) OPERE
-    const sqlOpere = `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`
+    const sqlOpere = `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`
     await conn.execute(sqlOpere, ["Pumo tradizionale", 1, 2019, "Maiolica smaltata", "Il bocciolo portafortuna della tradizione pugliese", "/immagini/pumo.jpg", true])
     await conn.execute(sqlOpere, ["Testa di donna", 2, 2021, "Maiolica dipinta a mano", "Testa decorativa con corona di fiori gialli e blu", "/immagini/testa-donna.jpg", true])
     await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservale l'olio", null, false])
