@@ -40,7 +40,7 @@ router.post("/login", async (req, res)=> {
     const utente = righeUtenti[0]
 
     //messaggio per email o password sbagliate senza dati in chiaro
-    if(!utente || (await bcrypt.compare(password ?? "", utente.password_hash))) {
+    if(!utente || !(await bcrypt.compare(password ?? "", utente.password_hash))) {
         return res.status(401).json({errore: "Emai o password con corrette"})
     }
 
@@ -57,7 +57,7 @@ router.post("/logout", (req, res) => {
 
 // GET /api/me
 router.get("/me", (req, res) => {
-    req.json(req.session.utente || null)
+    res.json(req.session.utente || null)
 })
 
 // export modulo router auth
