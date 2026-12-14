@@ -34,6 +34,7 @@ app.use("/", (req, res, next)=> {
 app.use("/api/auth", require("./routes/auth"))
 app.use("/api/autori", require("./routes/autori"))
 app.use("/api/opere", require("./routes/opere"))
+app.use("/api/laboratori", require("./routes/laboratori"))
 
 // *** Middleware per errori imprevisti
 // Nessuna rotta ha risposto
