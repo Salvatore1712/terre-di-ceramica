@@ -10,6 +10,7 @@ const PORT = 3001
 app.use(express.json()) //express.json per la lettura del corpo delle richieste
 
 
+
 app.use( session({
     secret: process.env.SESSION_SECRET, //firma il coockie
     resave: false, //nn modifica la sessione
@@ -23,9 +24,10 @@ app.use("/", (req, res, next)=> {
     next()
 })
 
-// *** ROUTER PER LE ROTTE su OPERE
-// TBD
+// *** ROUTER PER LE ROTTE su OPERE, AUTH
 app.use("/api/auth", require("./routes/auth"))
+app.use("/api/autori", require("./routes/autori"))
+app.use("/api/opere", require("./routes/opere"))
 
 // *** Middleware per errori imprevisti
 // Nessuna rotta ha risposto
