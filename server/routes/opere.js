@@ -8,7 +8,7 @@ const {richiediAdmin} = require("../middleware/auth")
 const router = express.Router()
 
 // Parte comune delle query: opera con il nome dell'autore
-const SELECT_OPERE = `SELECT opere.*, autori.nome AS autore FROM opere JOIN autori ON autori.id = opere.autore.id`;
+const SELECT_OPERE = `SELECT opere.*, autori.nome AS autore FROM opere JOIN autori ON autori.id = opere.autore_id`;
 
 //funzione che legge una sola opera
 async function trovaOpera(id) {

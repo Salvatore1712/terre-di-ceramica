@@ -2,6 +2,8 @@
 const express = require("express")
 const session = require("express-session")
 const db = require("./db/database")
+const path = require("path")
+
 
 //*** IL SERVER di Terre-di-Ceramica
 const app = express()
@@ -18,13 +20,17 @@ app.use( session({
     cookie: {httpOnly:true, maxAge: 1000*60*60*2} // solo 2 ore
 }))
 
+//Middw per raggiungere le immagini con PATH
+app.use("/immagini", express.static(path.join(__dirname, "public", "immagini")))
+
+
 // Middleware di logger richieste
 app.use("/", (req, res, next)=> {
     console.log(`${new Date().toLocaleTimeString()} / ${req.method}${req.originalUrl}`)
     next()
 })
 
-// *** ROUTER PER LE ROTTE su OPERE, AUTH
+// *** ROUTER PER LE ROTTE su OPERE, AUTH E AUTORI
 app.use("/api/auth", require("./routes/auth"))
 app.use("/api/autori", require("./routes/autori"))
 app.use("/api/opere", require("./routes/opere"))
