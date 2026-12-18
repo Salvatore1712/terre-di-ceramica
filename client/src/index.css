@@ -1,0 +1,571 @@
+/* ===== Variabili: i colori del mockup ===== */
+:root {
+    --crema: #fbf5ee;
+    --crema-scura: #f5ebe0;
+    --carta: #fffbf6;
+    --terracotta: #b85a2b;
+    --blu: #17304f;
+    --blu-footer: #1f3a57;
+    --testo: #2a2622;
+    --ombra: 0 6px 20px rgba(80, 50, 20, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Figtree', system-ui, sans-serif;
+    font-size: 17px;
+    color: var(--testo);
+    background: var(--crema);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--blu);
+    margin: 0 0 12px;
+}
+
+a {
+    color: var(--terracotta);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.contenitore {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-inline: 24px;
+}
+
+.pagina {
+    padding-block: 40px;
+}
+
+.stretta {
+    max-width: 520px;
+}
+
+.nota {
+    color: #6b625a;
+    font-size: 15px;
+}
+
+.errore {
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.successo {
+    color: #2e7d4f;
+    font-weight: 600;
+}
+
+/* ===== Header ===== */
+.header {
+    border-bottom: 1px solid #eadfd3;
+}
+
+.header-riga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:
+        24px;
+    padding-block: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(-- blu);
+}
+
+.logo-testo {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid var(-- terracotta);
+    padding-left: 14px;
+}
+
+.logo-testo strong {
+    font-size: 26px;
+}
+
+.logo-testo small {
+    font-size: 15px;
+    color: var(--testo);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav a {
+    color: var(--blu);
+    text-decoration: none;
+    font-size: 18px;
+    padding-block: 6px;
+}
+
+.nav a.active {
+    color: var(--terracotta);
+    font-weight: 600;
+    border-bottom: 3px solid var(-- terracotta);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 30px;
+    color: var(--blu);
+    cursor: pointer;
+}
+
+/* ===== Bottoni ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background: var(--terracotta);
+    color: #fff;
+}
+
+.btn-secondario {
+    background: transparent;
+    color: var(--blu);
+    border-color: var(--blu);
+}
+
+.btn-grande {
+    font-size: 20px;
+    padding: 14px 30px;
+}
+
+.btn-piccolo {
+    font-size: 15px;
+    padding: 6px 14px;
+}
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    overflow:
+        hidden;
+}
+
+.hero-immagine {
+    position: absolute;
+    inset: 0 0 0 45%;
+    background: url('/immagini/hero.jpg') center / cover;
+    /* sfuma l'immagine verso sinistra, come nel mockup */
+    mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+
+.hero-testo {
+    position: relative;
+    width: 100%;
+    padding-block: 48px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    max-width: 700px;
+}
+
+.hero-bottoni {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+/* ===== Riquadro "Il progetto" ===== */
+.progetto {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--crema-scura);
+    border-radius: 12px;
+    padding: 14px 28px;
+    margin-block: 20px 36px;
+    color: var(--terracotta);
+}
+
+.progetto strong {
+    color: var(--blu);
+    white-space: nowrap;
+}
+
+.progetto p {
+    margin: 0;
+    color: var(--testo);
+    border-left: 1.5px solid var(--terracotta);
+    padding-left: 20px;
+}
+
+/* ===== Griglie e card ===== */
+.home-griglia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding-bottom:
+        48px;
+}
+
+.griglia-due {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:
+        22px;
+}
+
+.card {
+    display: block;
+    background: var(--carta);
+    border-radius: 12px;
+    box-shadow: var(--ombra);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-immagine {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.segnaposto {
+    display: grid;
+    place-items: center;
+    background: #ecdccb;
+    color: #8a7a6b;
+    fontsize:
+        14px;
+}
+
+.card-corpo {
+    padding: 18px 24px;
+}
+
+.card-corpo p {
+    margin: 4px 0 0;
+}
+
+.card-riga {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ===== Schede di dettaglio e form ===== */
+.scheda {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.scheda img {
+    border-radius: 12px;
+    box-shadow: var(--ombra);
+    width: 100%;
+}
+
+.pannello {
+    background: var(--carta);
+    border-radius: 12px;
+    box-shadow: var(--ombra);
+    padding: 22px 26px;
+    margin-block: 16px;
+}
+
+.pannello label {
+    display: block;
+    font-weight: 600;
+    color: var(--blu);
+    margin-top: 12px;
+}
+
+.pannello input,
+.pannello select,
+.pannello textarea,
+.campo-ricerca {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1.5px solid #e2d5c7;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.pannello .btn {
+    margin-top: 18px;
+}
+
+.campo-ricerca {
+    max-width: 480px;
+    margin-bottom: 8px;
+}
+
+/* ===== Prenotazioni ===== */
+.lista {
+    list-style: none;
+    padding: 0;
+}
+
+.lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.lista p {
+    margin: 4px 0 0;
+}
+
+.annullata {
+    opacity: 0.55;
+}
+
+.stelle button {
+    background: none;
+    border: 0;
+    font-size: 26px;
+    color: #d8cbbd;
+    cursor:
+        pointer;
+}
+
+.stelle button:hover {
+    color: #d49a2a;
+}
+
+.voto {
+    color: #d49a2a;
+    font-size: 22px;
+}
+
+/* ===== Area admin ===== */
+.kpi {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.kpi div {
+    background: var(--carta);
+    border-radius: 12px;
+    box-shadow: var(--ombra);
+    padding:
+        18px;
+}
+
+.kpi strong {
+    display: block;
+    font-size: 32px;
+    color: var(--blu);
+}
+
+.barra-riga {
+    display: grid;
+    grid-template-columns: 320px 1fr 50px;
+    gap: 14px;
+    align-items:
+        center;
+    margin-bottom: 10px;
+}
+
+.barra {
+    height: 14px;
+    background: var(--crema-scura);
+    border-radius: 4px;
+}
+
+.barra div {
+    height: 100%;
+    background: var(--terracotta);
+    border-radius: 4px;
+}
+
+.due-colonne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.tabella {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--carta);
+    box-shadow:
+        var(--ombra);
+}
+
+.tabella th,
+.tabella td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eadfd3;
+}
+
+.tabella th {
+    background: var(--crema-scura);
+    color: var(--blu);
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--blu-footer);
+    color: #fff;
+    margin-top: 40px;
+}
+
+.footer-riga {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap:
+        24px;
+    flex-wrap: wrap;
+    padding-block: 22px;
+}
+
+.footer .logo,
+.footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer .logo-testo {
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.footer .logo-testo strong {
+    font-size: 20px;
+}
+
+.footer .logo-testo small {
+    color: #fff;
+}
+
+/* ===== Smartphone (schermi fino a 900px) ===== */
+@media (max-width: 900px) {
+    .hamburger {
+        display: block;
+    }
+
+    .logo-testo strong {
+        font-size: 22px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .nav.aperto {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: var(--crema);
+        padding: 16px 24px;
+        box-shadow: var(--ombra);
+    }
+
+    .hero {
+        display: block;
+    }
+
+    .hero-immagine {
+        position: relative;
+        inset: auto;
+        height: 260px;
+        mask-image: none;
+        background-position: 80% center;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-bottoni {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .home-griglia,
+    .griglia-due,
+    .scheda,
+    .due-colonne {
+        grid-template-columns: 1fr;
+    }
+
+    .griglia-due .card+.card {
+        display: none;
+    }
+
+    .progetto {
+        flex-wrap: wrap;
+    }
+
+    .progetto p {
+        border: 0;
+        padding: 0;
+    }
+
+    .card-riga {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .kpi {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .barra-riga {
+        grid-template-columns: 1fr;
+    }
+}
