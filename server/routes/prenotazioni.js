@@ -64,3 +64,58 @@ router.post("/", richiediLogin, async (req, res) => {
         conn.release()
     }
 })
+
+// GET /api/prenotazioni/mie: prenotazioni dell'utente loggato
+router.get("/mie", richiediLogin,  async (req, res) => {
+    const [prenotazioni] = await db.execute(
+        `SELECT prenotazioni.*, laboratori.titolo, laboratori.data_ora, feedback.voto, laboratori.data_ora < NOW() AS concluso 
+        FROM prenotazioni JOIN laboratori ON laboratori.id = prenotazioni.laboratorio_id 
+        LEFT JOIN feedback ON feedback.prenotazione_id = prenotazioni.id 
+        WHERE prenotazioni.utente_id = ? 
+        ORDER BY laboratori.data_ora DESC`,
+        [req.session.utente.id]
+    )
+    res.json(prenotazioni)
+})
+
+// PATCH /api/prenotazioni/:id/annulla: l'utente annulla una sua prenotazione futura
+router.patch("/:id/annulla", richiediLogin, async(req, res) => {
+    const [righe] = await db.execute(
+        `SELECT prenotazioni.*, laboratori.data_ora < NOW() AS concluso 
+        FROM prenotazioni JOIN laboratori ON laboratori.id = prenotazioni.laboratorio_id 
+        WHERE prenotazioni.id = ? AND prenotazioni.utente_id = ?`,
+        [req.params.id, req.session.utente.id]
+    )
+    const prenotazione = righe[0]
+    //controllo se non esiste prenotazione
+    if(!prenotazione) {
+        return res.status(404).json({errore: "Prenotazione non trovata"})
+    }
+    //controllo se prenotazione già annullata
+    if(prenotazione.stato === "annullata") {
+        return res.status(409).json({errore: "La prenotazione è già annullata"})
+    }
+    // controllo se prenotazione da annullare è conclusa
+    if(prenotazione.concluso) {
+        return res.status(409).json({errore: "Il laboratorio si è già concluso"})
+    }
+
+    //annulla prenotazione
+    await db.execute(`UPDATE prenotazioni SET stato = 'annullata' WHERE id = ?`, [req.params.id])
+    res.json({messaggio: "Prenotazione annullata"})
+})
+
+// GET /api/prenotazioni: tutte le prenotazioni (solo amministratore)
+router.get("/", richiediAdmin, async (req, res) => {
+    const [prenotazioni] = await db.execute( `SELECT prenotazioni.*, laboratori.titolo, laboratori.data_ora, 
+        utenti.nome, utenti.cognome, utenti.mail 
+        FROM prenotazioni 
+        JOIN laboratori ON laboratori.id = prenotazioni.laboratorio_id 
+        JOIN utenti ON utenti.id = prenotazioni.utente_id 
+        ORDER BY laboratori.data_ora DESC`
+    )
+    res.json(prenotazioni)
+})
+
+//export rotte
+module.exports = router;

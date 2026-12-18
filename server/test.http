@@ -1,35 +1,63 @@
+### Prove delle API con l'estensione REST Client di VS Code
 
-### Tutte le opere nel catalogo
-GET http://localhost:3001/api/opere
+@base = http://localhost:3001/api
 
-### Opera con ID 2
-GET http://localhost:3001/api/opere/2
 
-### PUT - aggiunge una opera al catalogo
-POST http://localhost:3001/api/opere
+### 1. Il server è acceso?
+GET {{base}}/health
+
+
+### 2. Catalogo completo
+GET {{base}}/opere
+
+
+### 3. Ricerca nel catalogo
+GET {{base}}/opere?cerca=pumo
+
+
+### 4. Una sola opera
+GET {{base}}/opere/1
+
+
+### 5. Laboratori futuri con i posti liberi
+GET {{base}}/laboratori
+
+
+### 6. Prenotare senza login: deve rispondere 401
+POST {{base}}/prenotazioni
 Content-Type: application/json
 
-{"titolo": "Capasa da olio", "tecnica": "Terracotta invetriata"}
+{ "laboratorio_id": 2, "partecipanti": 1 }
 
 
-### Il server vede il database?
-GET http://localhost:3001/api/health
-
-
-### Login errato: 401
-POST http://localhost:3001/api/auth/login
-Content-Type: application/json
-
-{ "email": "mario@example.com", "password": "sbagliata" }
-
-
-### Login corretto
-POST http://localhost:3001/api/auth/login
+### 7. Login come utente
+POST {{base}}/auth/login
 Content-Type: application/json
 
 { "email": "mario@example.com", "password": "mario123" }
 
 
-### Chi sono?
-GET http://localhost:3001/api/auth/me
+### 8. Prenotare più posti di quelli liberi: deve rispondere 409
+POST {{base}}/prenotazioni
+Content-Type: application/json
 
+{ "laboratorio_id": 2, "partecipanti": 5 }
+
+
+### 9. Prenotazione valida: deve rispondere 201
+POST {{base}}/prenotazioni
+Content-Type: application/json
+
+{ "laboratorio_id": 3, "partecipanti": 2 }
+
+
+### 10. Le mie prenotazioni
+GET {{base}}/prenotazioni/mie
+
+
+### 11. Dashboard da utente normale: deve rispondere 403
+GET {{base}}/dashboard
+
+
+### 12. Logout
+POST {{base}}/auth/logout

@@ -24,7 +24,7 @@ router.get("/", async (req, res) => {
     const parametri = []
 
     if(cerca){
-        sql += " AND (opere.titolo LIKE ? OR autori.nome LIKE ?";
+        sql += " AND (opere.titolo LIKE ? OR autori.nome LIKE ?)";
         parametri.push(`%${cerca}%`, `%${cerca}%`)
     }
     if(evidenza === "1") {

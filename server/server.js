@@ -13,11 +13,12 @@ app.use(express.json()) //express.json per la lettura del corpo delle richieste
 
 
 
-app.use( session({
-    secret: process.env.SESSION_SECRET, //firma il coockie
-    resave: false, //nn modifica la sessione
-    saveUninitialized: false, // no sessioni vuote
-    cookie: {httpOnly:true, maxAge: 1000*60*60*2} // solo 2 ore
+app.use( 
+    session({
+        secret: process.env.SESSION_SECRET, //firma il coockie
+        resave: false, //nn modifica la sessione
+        saveUninitialized: false, // no sessioni vuote
+        cookie: {httpOnly:true, maxAge: 1000*60*60*2} // solo 2 ore
 }))
 
 //Middw per raggiungere le immagini con PATH
@@ -35,6 +36,9 @@ app.use("/api/auth", require("./routes/auth"))
 app.use("/api/autori", require("./routes/autori"))
 app.use("/api/opere", require("./routes/opere"))
 app.use("/api/laboratori", require("./routes/laboratori"))
+app.use("/api/prenotazioni", require("./routes/prenotazioni"))
+app.use("/api/feedback", require("./routes/feedback"))
+app.use("/api/dashboard", require("./routes/dashboard"))
 
 // *** Middleware per errori imprevisti
 // Nessuna rotta ha risposto
