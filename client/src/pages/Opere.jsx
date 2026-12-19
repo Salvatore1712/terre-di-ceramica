@@ -10,7 +10,7 @@ export default function Opere() {
     //ogni volta che cambia il testo cercato riparte ricerca
 
 useEffect(() => {
-    api(`/operr?cerca=` + encodeURIComponent(cerca))
+    api(`/opere?cerca=` + encodeURIComponent(cerca))
         .then(setOpere)
         .catch((e) => setErrore(e.message))
     }, [cerca])

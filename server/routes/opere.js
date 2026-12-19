@@ -89,7 +89,7 @@ router.put("/:id", richiediAdmin, async (req, res) => {
     }
     const [risultato] = await db.execute(
         `UPDATE opere SET titolo = ?, autore_id = ?, anno = ?, tecnica = ?,
-        descrizione= ?, immagine = ?, in_evidenza = ?`, [...valoriOpera(req.body), req.params.id]
+        descrizione= ?, immagine = ?, in_evidenza = ? WHERE id = ?`, [...valoriOpera(req.body), req.params.id]
     )
     if (risultato.affectedRows === 0) {
         return res.status(404).json({errore: "Opera non trovata"})

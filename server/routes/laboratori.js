@@ -36,7 +36,7 @@ router.get("/:id", async (req, res) => {
 router.post("/", richiediAdmin, async (req, res) => {
     const {titolo, descrizione, data_ora, durata_minuti, posti_totali, prezzo, immagine} = req.body
     //controllo se dati mancanti
-    if(!titolo || !durata_minuti || !data_ora || posti_totali) {
+    if(!titolo || !durata_minuti || !data_ora || !posti_totali) {
         return res.status(400).json({errore: "Titolo, data, durata e posti obbligatori"})
     }
     // se i posti totali sono minori di uno

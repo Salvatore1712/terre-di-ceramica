@@ -42,15 +42,17 @@ async function seed() {
     const sqlOpere = `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`
     await conn.execute(sqlOpere, ["Pumo tradizionale", 1, 2019, "Maiolica smaltata", "Il bocciolo portafortuna della tradizione pugliese", "/immagini/pumo.jpg", true])
     await conn.execute(sqlOpere, ["Testa di donna", 2, 2021, "Maiolica dipinta a mano", "Testa decorativa con corona di fiori gialli e blu", "/immagini/testa.jpg", true])
-    await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservale l'olio", null, false])
-    await conn.execute(sqlOpere, ["Piatto con gallo", 2, 2015, "Maiolica dipinta a mano", "Piatto da parete con famoso gallo Grottagliese", null, false])
+    await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservale l'olio", "/immagini/capasa.png", false])
+    await conn.execute(sqlOpere, ["Piatto con gallo", 2, 2015, "Maiolica dipinta a mano", "Piatto da parete con famoso gallo Grottagliese", "/immagini/piatto.png", false])
 
     // 5) LABORATORI: il prtimo laboratorio è nel passato per provare i feedback!
     const sqlLaboratori = `INSERT INTO laboratori (titolo, descrizione, data_ora, durata_minuti, posti_totali, prezzo, immagine) VALUES (?, ?, ?, ?, ?, ?, ?)`
     await conn.execute(sqlLaboratori, ["Mani in argilla", "Laboratorio di tornio e modellazione", traGiorni(-20, 10), 120, 10, 25, "/immagini/tornio.jpg"])
     await conn.execute(sqlLaboratori, ["Mani in argilla", "Laboratorio di tornio e modellazione", traGiorni(5, 10), 120, 10, 25, "/immagini/tornio.jpg"])
-    await conn.execute(sqlLaboratori, ["Decorare la maiolica", "Pittura a pennello su piastrelle smaltate", traGiorni(12, 9), 90, 8, 20, null])
-    await conn.execute(sqlLaboratori, ["Piccoli ceramisti", "Modellazione a mano libera per le scuole primarie", traGiorni(12, 9), 90, 25, 8, null])
+    await conn.execute(sqlLaboratori, ["Decorare la maiolica", "Pittura a pennello su piastrelle smaltate", traGiorni(12, 9), 90, 8, 20, "/immagini/maiolica.png"])
+    await conn.execute(sqlLaboratori, ["Piccoli ceramisti", "Modellazione a mano libera per le scuole primarie", traGiorni(12, 9), 90, 25, 8, "/immagini/ceramisti.png"])
+    await conn.execute(sqlLaboratori, ["Visita guidata al museo", "Percorso guidato tra le opere della collezione", traGiorni(8, 10), 60, 20, 5, "/immagini/museo.png"])
+    await conn.execute(sqlLaboratori, ["Mostra di maioliche blu", "Visita alla mostra di maioliche smaltate in blu", traGiorni(15, 17), 90, 20, 0, "/immagini/mostra.png"])
 
     // 6) prenotazioni e un feedback
     const sqlPrenotazioni = `INSERT INTO prenotazioni (utente_id, laboratorio_id, partecipanti) VALUES (?, ?, ?)`

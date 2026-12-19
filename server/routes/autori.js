@@ -8,7 +8,7 @@ const router = express.Router()
 
 // GET /api/autori: elenco con il numero di opere ciascuno
 router.get("/", async (req, res) => {
-    const autori = await db.execute(
+    const [autori] = await db.execute(
         `SELECT autori.*, COUNT(opere.id) AS numero_opere FROM 
         autori LEFT JOIN opere ON opere.autore_id = autori.id 
         GROUP BY autori.id 
