@@ -1,7 +1,7 @@
 // Header componente
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import {useAuth} from "../AutContext.jsx"
+import {useAuth} from "../AuthContext.jsx"
 import { Marchio } from "./Icone";
 
 export default function Header() {

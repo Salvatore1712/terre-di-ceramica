@@ -76,7 +76,7 @@ router.post("/", richiediAdmin, async (req, res) => {
         return res.status(400).json({errore})
     }
     const [risultato] = await db.execute(
-        `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`, validaOpera(req.body)
+        `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`, valoriOpera(req.body)
     )
     res.status(201).json(await trovaOpera(risultato.insertId))
 })
@@ -89,9 +89,9 @@ router.put("/:id", richiediAdmin, async (req, res) => {
     }
     const [risultato] = await db.execute(
         `UPDATE opere SET titolo = ?, autore_id = ?, anno = ?, tecnica = ?,
-        descrizione= ?, immagine = ?, in_evidenza = ?`, [...validaOpera(req.body), req.params.id]
+        descrizione= ?, immagine = ?, in_evidenza = ?`, [...valoriOpera(req.body), req.params.id]
     )
-    if (risultato.effectedRows === 0) {
+    if (risultato.affectedRows === 0) {
         return res.status(404).json({errore: "Opera non trovata"})
     }
     res.json (await trovaOpera(req.params.id))

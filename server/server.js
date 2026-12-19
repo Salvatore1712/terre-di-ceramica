@@ -54,5 +54,5 @@ app.use((err, req, res, next) => {
 
 //Accende il server e lo mette in ascolto sulla porta 3001
 app.listen(PORT, ()=> {
-    console.log(`Server in ascolto sulla porta 3001`)
+    console.log(`Server in ascolto sulla porta ${PORT}`)
 })

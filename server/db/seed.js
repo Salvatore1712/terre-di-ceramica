@@ -41,7 +41,7 @@ async function seed() {
     // 4) OPERE
     const sqlOpere = `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`
     await conn.execute(sqlOpere, ["Pumo tradizionale", 1, 2019, "Maiolica smaltata", "Il bocciolo portafortuna della tradizione pugliese", "/immagini/pumo.jpg", true])
-    await conn.execute(sqlOpere, ["Testa di donna", 2, 2021, "Maiolica dipinta a mano", "Testa decorativa con corona di fiori gialli e blu", "/immagini/testa-donna.jpg", true])
+    await conn.execute(sqlOpere, ["Testa di donna", 2, 2021, "Maiolica dipinta a mano", "Testa decorativa con corona di fiori gialli e blu", "/immagini/testa.jpg", true])
     await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservale l'olio", null, false])
     await conn.execute(sqlOpere, ["Piatto con gallo", 2, 2015, "Maiolica dipinta a mano", "Piatto da parete con famoso gallo Grottagliese", null, false])
 

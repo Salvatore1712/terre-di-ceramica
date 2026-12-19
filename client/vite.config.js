@@ -11,8 +11,8 @@ export default defineConfig({
   server: {
     //le richieste a /api e /immagini vengono girate al server Express
     proxy: {
-      "/api": "http//localhost:3001",
-      "/immagini": "http//localhost:3001",
+      "/api": "http://localhost:3001",
+      "/immagini": "http://localhost:3001",
     }
   }
 })
