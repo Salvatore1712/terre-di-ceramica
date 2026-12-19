@@ -23,16 +23,16 @@ export default function Home() {
                     <h1>Scopri il nostro catalogo digitale e prenota i laboratori didattici</h1>
                     <div className="hero-bottoni">
                         <Link to="/opere" className="btn btn-primario btn-grande">
-                            <IconaLibro>Sfoglia il catalogo</IconaLibro>
+                            <IconaLibro /> Sfoglia il catalogo
                         </Link>
                         <Link to="/laboratori" className="btn btn-primario btn-grande">
-                            <IconaCalendario>Prenota un laboratorio</IconaCalendario>
+                            <IconaCalendario /> Prenota un laboratorio
                         </Link>
                     </div>
                 </div>
             </section>
 
-            <div className="conetenitore">
+            <div className="contenitore">
                 <div className="progetto">
                     <IconaInfo />
                     <strong>Il progetto</strong>
@@ -43,7 +43,7 @@ export default function Home() {
                     <section>
                         <h2>Opere in evidenza</h2>
                         <div className="griglia-due">
-                            {opere.map((opera) => (<OperaCard key={opera.div} opera={opera} />))}
+                            {opere.map((opera) => (<OperaCard key={opera.id} opera={opera} />))}
                         </div>
                     </section>
 

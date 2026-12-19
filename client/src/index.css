@@ -86,13 +86,20 @@ img {
     align-items: center;
     gap: 14px;
     text-decoration: none;
-    color: var(-- blu);
+    color: var(--blu);
+}
+
+.logo-img {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
 }
 
 .logo-testo {
     display: flex;
     flex-direction: column;
-    border-left: 2px solid var(-- terracotta);
+    border-left: 2px solid var(--terracotta);
     padding-left: 14px;
 }
 
@@ -121,7 +128,7 @@ img {
 .nav a.active {
     color: var(--terracotta);
     font-weight: 600;
-    border-bottom: 3px solid var(-- terracotta);
+    border-bottom: 3px solid var(--terracotta);
 }
 
 .hamburger {
@@ -272,7 +279,7 @@ img {
     place-items: center;
     background: #ecdccb;
     color: #8a7a6b;
-    fontsize:
+    font-size:
         14px;
 }
 

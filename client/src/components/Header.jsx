@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {useAuth} from "../AuthContext.jsx"
-import { Marchio } from "./Icone";
+
 
 export default function Header() {
     const {utente, logout} = useAuth()
@@ -19,7 +19,7 @@ export default function Header() {
         <header className="header">
             <div className="contenitore header-riga">
                 <Link to="/" className="logo">
-                    <Marchio></Marchio>
+                    <img src="/logo.jpg" alt="Fondazione Terre di Ceramica" className="logo-img" />
                     <span className="logo-testo">
                         <strong>Fondazione Terre di Ceramica</strong>
                         <small>Piccolo museo e laboratorio Grottagliese</small>
@@ -37,7 +37,7 @@ export default function Header() {
                     <NavLink to="/prenotazioni" end>Prenotazioni</NavLink>
                     {utente?.ruolo === "admin" && <NavLink to="/admin">Admin</NavLink>}
                     {utente ? (
-                        <button className="btn btn-secondario btn-piccolo" onClick={esci}>Esci(utente.nome)</button>
+                        <button className="btn btn-secondario btn-piccolo" onClick={esci}>Esci ({utente.nome})</button>
                     ) : (
                         <Link to="/accedi" className="btn btn-secondario btn-piccolo">Accedi</Link>
                     )}
