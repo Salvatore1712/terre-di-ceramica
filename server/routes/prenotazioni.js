@@ -108,7 +108,7 @@ router.patch("/:id/annulla", richiediLogin, async(req, res) => {
 // GET /api/prenotazioni: tutte le prenotazioni (solo amministratore)
 router.get("/", richiediAdmin, async (req, res) => {
     const [prenotazioni] = await db.execute( `SELECT prenotazioni.*, laboratori.titolo, laboratori.data_ora, 
-        utenti.nome, utenti.cognome, utenti.mail 
+        utenti.nome, utenti.cognome, utenti.email 
         FROM prenotazioni 
         JOIN laboratori ON laboratori.id = prenotazioni.laboratorio_id 
         JOIN utenti ON utenti.id = prenotazioni.utente_id 

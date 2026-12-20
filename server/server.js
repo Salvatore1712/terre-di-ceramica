@@ -31,6 +31,11 @@ app.use("/", (req, res, next)=> {
     next()
 })
 
+app.get("/health", (req, res) => {
+    res.json({stato: "ok"})
+})
+
+
 // *** ROUTER PER LE ROTTE su OPERE, AUTH E AUTORI
 app.use("/api/auth", require("./routes/auth"))
 app.use("/api/autori", require("./routes/autori"))
@@ -43,7 +48,7 @@ app.use("/api/dashboard", require("./routes/dashboard"))
 // *** Middleware per errori imprevisti
 // Nessuna rotta ha risposto
 app.use((req, res) => {
-    res.status(400).json({errore: "Risorsa non trovata"})
+    res.status(404).json({errore: "Risorsa non trovata"})
 })
 // *** Middleware per errore server
 app.use((err, req, res, next) => {

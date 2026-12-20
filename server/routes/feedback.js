@@ -21,7 +21,7 @@ router.post("/", richiediLogin, async (req, res) => {
         [prenotazione_id ?? 0, req.session.utente.id]
     )
     const prenotazione = riga[0]
-    if(!prenotazione || prenotazione.stato === "confermata") {
+    if(!prenotazione || prenotazione.stato !== "confermata") {
         return res.status(404).json({errore: "Prenotazione non trovata"})
     }
     if(!prenotazione.concluso) {

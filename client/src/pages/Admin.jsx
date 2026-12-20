@@ -24,7 +24,7 @@ export default function Admin () {
 
     //una sola funzione per inviare i form
     async function salva(evento, url, dati, svuota) {
-        evento.preventDafaul()
+        evento.preventDafault()
         setErrore("")
         try {
             await api(url, "POST", dati)

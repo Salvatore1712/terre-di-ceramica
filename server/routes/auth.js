@@ -19,7 +19,7 @@ router.post("/registrazione", async (req, res) => {
     }
 
     //email deve essere unica
-    const [emailEsistenti] = db.execute(`SELECT id FROM utenti WHERE email = ?`, [email])
+    const [emailEsistenti] = await db.execute(`SELECT id FROM utenti WHERE email = ?`, [email])
     if(emailEsistenti.length > 0) {
         return res.status(409).json({errore: "Email già registrata"})
     }
