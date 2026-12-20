@@ -3,6 +3,8 @@
 const express = require("express")
 const db = require("../db/database")
 const { richiediAdmin } = require("../middleware/auth")
+const upload = require("../middleware/upload")
+const fs = require("fs")
 
 const router = express.Router()
 
@@ -33,14 +35,18 @@ router.get("/:id", async (req, res) => {
 })
 
 // POST /api/laboratori (solo amministratore) - inserimento laboratorio
-router.post("/", richiediAdmin, async (req, res) => {
-    const {titolo, descrizione, data_ora, durata_minuti, posti_totali, prezzo, immagine} = req.body
+router.post("/", richiediAdmin, upload.single("immagine"), async (req, res) => {
+    const {titolo, descrizione, data_ora, durata_minuti, posti_totali, prezzo} = req.body
+    const immagine = req.file ? "/immagini/" + req.file.filename : null //immagine caricata
+
     //controllo se dati mancanti
     if(!titolo || !durata_minuti || !data_ora || !posti_totali) {
+        if (req.file) await fs.promises.unlink(req.file.path) 
         return res.status(400).json({errore: "Titolo, data, durata e posti obbligatori"})
     }
     // se i posti totali sono minori di uno
     if(posti_totali < 1) {
+        if (req.file) await fs.promises.unlink(req.file.path) 
         return res.status(400).json({errore: "I posti devono essere almeno 1"})
     }
     const [risultato] = await db.execute(

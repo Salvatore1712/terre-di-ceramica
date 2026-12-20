@@ -4,6 +4,8 @@
 const express = require("express")
 const db = require("../db/database")
 const {richiediAdmin} = require("../middleware/auth")
+const upload = require("../middleware/upload")
+const fs = require("fs")
 
 const router = express.Router()
 
@@ -70,10 +72,14 @@ function valoriOpera(dati) {
 }
 
 // POST /api/opere (solo amministratore)
-router.post("/", richiediAdmin, async (req, res) => {
+router.post("/", richiediAdmin, upload.single("immagine"), async (req, res) => {
+    if(req.file){
+        req.body.immagine = "/immagini/" + req.file.filename
+    }
     const errore = await validaOpera(req.body) // true se errore
     if(errore) {
-        return res.status(400).json({errore})
+        if(req.file) await fs.promises.unlink(req.file.path)
+        return res.status(400).json({errore})   
     }
     const [risultato] = await db.execute(
         `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`, valoriOpera(req.body)

@@ -3,7 +3,8 @@ const express = require("express")
 const session = require("express-session")
 const db = require("./db/database")
 const path = require("path")
-
+const multer = require("multer")
+const { error } = require("console")
 
 //*** IL SERVER di Terre-di-Ceramica
 const app = express()
@@ -52,6 +53,17 @@ app.use((req, res) => {
 })
 // *** Middleware per errore server
 app.use((err, req, res, next) => {
+    //errori del multer: file grandi, campo sagliato o troppi files
+    if(err instanceof multer.MulterError) {
+        if(err.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).json({errore: "L'immagine supera il limite di 2MB"})
+        }
+        return res.status(400).json({errore: "Upload non valido" + err.message})
+    }
+    //errori previsti dal client (es. tipo file non ammesso)
+    if(err.status >= 400 && err.status <500) {
+        return res.status(err.status).json({errore: err.message})
+    }
     console.error(err)
     res.status(500).json({errore:"Errore interno del server"})
 })
