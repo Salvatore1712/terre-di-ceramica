@@ -34,7 +34,7 @@ export default function Admin () {
         for(const [chiave, valore] of Object.entries(dati)) {
             corpo.append(chiave, valore)
         }
-        const file = form.elements.immagine.file[0]
+        const file = form.elements.immagine.files[0]
         if(file) corpo.append("immagine", file)
 
         try {
@@ -126,6 +126,10 @@ export default function Admin () {
                     </label>
                     <label>Prezzo (€) 
                         <input type="number" value={lab.prezzo} onChange={(e) => setLab({...lab, prezzo: Number(e.target.value)})} />
+                    </label>
+                    {/* immagine */}
+                    <label>Immagine 
+                        <input type="file" name="immagine" accept="image/jpeg,image/png,image/webp" />
                     </label>
                     <button className="btn btn-primario">Salva laboratorio</button>
                 </form>
