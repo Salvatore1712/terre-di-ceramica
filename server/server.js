@@ -4,7 +4,6 @@ const session = require("express-session")
 const db = require("./db/database")
 const path = require("path")
 const multer = require("multer")
-const { error } = require("console")
 
 //*** IL SERVER di Terre-di-Ceramica
 const app = express()
@@ -58,7 +57,7 @@ app.use((err, req, res, next) => {
         if(err.code === "LIMIT_FILE_SIZE") {
             return res.status(413).json({errore: "L'immagine supera il limite di 2MB"})
         }
-        return res.status(400).json({errore: "Upload non valido" + err.message})
+        return res.status(400).json({errore: "Upload non valido: " + err.message})
     }
     //errori previsti dal client (es. tipo file non ammesso)
     if(err.status >= 400 && err.status <500) {

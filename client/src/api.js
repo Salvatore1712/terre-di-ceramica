@@ -3,9 +3,12 @@
 
 export async function api(url, metodo ="GET", dati) {
     const opzioni = {method: metodo, headers: {}}
-    if(dati) {
+    if(dati instanceof FormData) {
+        // multipart: Content-Type e boundary li imposta il browser
+        opzioni.body = dati 
+    } else if (dati){
         opzioni.headers["Content-Type"] = "application/json"
-        opzioni.body = JSON.stringify(dati) 
+        opzioni.body = JSON.stringify(dati)
     }
 
     const risposta = await fetch("/api" + url, opzioni)

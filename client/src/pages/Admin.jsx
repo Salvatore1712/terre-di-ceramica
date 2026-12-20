@@ -25,11 +25,23 @@ export default function Admin () {
     //una sola funzione per inviare i form
     async function salva(evento, url, dati, svuota) {
         evento.preventDefault()
+        const form = evento.currentTarget
         setErrore("")
+        setMessaggio("")
+        
+        //costruisce il corpo multipart: campi testo + eventuale file immagine
+        const corpo = new FormData()
+        for(const [chiave, valore] of Object.entries(dati)) {
+            corpo.append(chiave, valore)
+        }
+        const file = form.elements.immagine.file[0]
+        if(file) corpo.append("immagine", file)
+
         try {
-            await api(url, "POST", dati)
+            await api(url, "POST", corpo)
             setMessaggio("Salvato")
             svuota()
+            form.elements.immagine.value = "" //svuota il campo file
             carica()
         } catch (e) {
             setErrore(e.message)
@@ -87,6 +99,10 @@ export default function Admin () {
                     </label>
                     <label>Descrizione 
                         <textarea value={opera.descrizione} onChange={(e) => setOpera({...opera, descrizione: e.target.value})} />
+                    </label>
+                    {/* immagine */}
+                    <label>Immagine 
+                        <input type="file" name="immagine" accept="image/jpeg,image/png,image/webp" />
                     </label>
                     <button className="btn btn-primario">Salva opera</button>
                 </form>
