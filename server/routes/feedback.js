@@ -32,7 +32,7 @@ router.post("/", richiediLogin, async (req, res) => {
         return res.status(409).json({errore: "Hai già lasciato un feedback"})
     }
 
-    await db.execute(`INSERT INTO feedback (prenotazione_id, voto, commento) VALUES (?, ?, ?)`, [prenotazione_id, voto, commento])
+    await db.execute(`INSERT INTO feedback (prenotazione_id, voto, commento) VALUES (?, ?, ?)`, [prenotazione_id, voto, commento ?? null])
     res.status(201).json({messaggio: "Grazie per il tuo feedback!"})
 })
 

@@ -61,3 +61,4 @@ GET {{base}}/dashboard
 
 ### 12. Logout
 POST {{base}}/auth/logout
+
