@@ -24,7 +24,7 @@ export default function Admin () {
 
     //una sola funzione per inviare i form
     async function salva(evento, url, dati, svuota) {
-        evento.preventDafault()
+        evento.preventDefault()
         setErrore("")
         try {
             await api(url, "POST", dati)
@@ -74,9 +74,10 @@ export default function Admin () {
                     <label>Titolo 
                         <input value={opera.titolo} onChange={(e) => setOpera({...opera, titolo: e.target.value})} required /></label>
                     <label>Autore 
-                        <input value={opera.autore_id} onChange={(e) => setOpera({...opera, autore_id: e.target.value})} required />
-                        <option value="">Scegli..</option>
-                        {autori.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}
+                        <select value={opera.autore_id} onChange={(e) => setOpera({...opera, autore_id: e.target.value})} required>
+                            <option value="">Scegli..</option>
+                            {autori.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}
+                        </select>
                     </label>
                     <label>Tecnica
                         <input value={opera.tecnica} onChange={(e) => setOpera({...opera, tecnica: e.target.value})} required />
