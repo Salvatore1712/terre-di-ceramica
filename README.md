@@ -31,7 +31,7 @@ Questo file spiega come installare l'applicazione e come provarla. La documentaz
 | Parte | Tecnologie |
 | --- | --- |
 | Frontend | React 19, Vite 8, React Router 7 – porta **5173** |
-| Backend (API REST) | Node.js, Express 5, express-session, bcrypt – porta **3001** |
+| Backend (API REST) | Node.js, Express 5, express-session, bcrypt, multer (upload immagini) – porta **3001** |
 | Database | MySQL 8 (libreria mysql2), database `ceramica` |
 
 In sviluppo il client Vite inoltra al server tutte le richieste che iniziano con `/api` e `/immagini` (vedi `client/vite.config.js`), quindi basta aprire l'indirizzo del client.
@@ -49,9 +49,11 @@ terre-di-ceramica/
 │   ├── test.http          richieste di prova per VS Code REST Client
 │   ├── db/                schema.sql (crea il DB), seed.js (dati di esempio), database.js
 │   ├── middleware/        auth.js: controllo di login e ruolo admin
+│   │                      upload.js: caricamento immagini (multer)
 │   ├── routes/            una rotta per risorsa: auth, opere, autori, laboratori,
 │   │                      prenotazioni, feedback, dashboard
-│   └── public/immagini/   immagini servite su /immagini
+│   └── public/immagini/   immagini di esempio e foto caricate dall'admin,
+│                          servite su /immagini
 └── client/                frontend React + Vite
     ├── vite.config.js     proxy verso http://localhost:3001
     └── src/               App.jsx, api.js, AuthContext.jsx, components/, pages/
@@ -248,7 +250,7 @@ Le password sono salvate nel database solo come hash bcrypt (colonna `password_h
 ## 6. Endpoint delle API
 
 - **URL base**: `http://localhost:3001/api` (dal client si usa `/api`, inoltrato dal proxy di Vite).
-- **Formato**: richieste e risposte in JSON (`Content-Type: application/json`).
+- **Formato**: richieste e risposte in JSON (`Content-Type: application/json`). Fanno eccezione `POST /api/opere` e `POST /api/laboratori`, che accettano anche `multipart/form-data` per allegare una foto (vedi [Caricamento delle immagini](#caricamento-delle-immagini)).
 - **Autenticazione**: dopo il login il server imposta il cookie `connect.sid`; il browser lo rinvia automaticamente a ogni richiesta. Con curl usare `-c cookie.txt -b cookie.txt`.
 - **Errori**: corpo `{ "errore": "messaggio" }` con il codice HTTP appropriato.
 
@@ -264,7 +266,7 @@ Legenda permessi: **Pubblico** = nessun login; **Utente** = login richiesto (qua
 | GET | `/api/auth/me` | Pubblico | Utente collegato, oppure `null` | 200 |
 | GET | `/api/opere` | Pubblico | Catalogo; filtri `?cerca=testo` e `?evidenza=1` | 200 |
 | GET | `/api/opere/:id` | Pubblico | Una opera con il nome dell'autore | 200 |
-| POST | `/api/opere` | Admin | Inserisce un'opera | 201 |
+| POST | `/api/opere` | Admin | Inserisce un'opera, con foto facoltativa (campo `immagine`) | 201 |
 | PUT | `/api/opere/:id` | Admin | Sostituisce i dati di un'opera | 200 |
 | DELETE | `/api/opere/:id` | Admin | Elimina un'opera | 204 |
 | GET | `/api/autori` | Pubblico | Autori con `numero_opere` | 200 |
@@ -272,7 +274,7 @@ Legenda permessi: **Pubblico** = nessun login; **Utente** = login richiesto (qua
 | POST | `/api/autori` | Admin | Inserisce un autore | 201 |
 | GET | `/api/laboratori` | Pubblico | Laboratori **futuri**, ordinati per data, con `posti_prenotati` e `posti_liberi` | 200 |
 | GET | `/api/laboratori/:id` | Pubblico | Un laboratorio (anche passato) con i posti | 200 |
-| POST | `/api/laboratori` | Admin | Inserisce un laboratorio | 201 |
+| POST | `/api/laboratori` | Admin | Inserisce un laboratorio, con foto facoltativa (campo `immagine`) | 201 |
 | POST | `/api/prenotazioni` | Utente | Prenota posti in un laboratorio (transazione) | 201 |
 | GET | `/api/prenotazioni/mie` | Utente | Prenotazioni dell'utente collegato, con eventuale voto | 200 |
 | PATCH | `/api/prenotazioni/:id/annulla` | Utente | Annulla una propria prenotazione futura | 200 |
@@ -281,6 +283,26 @@ Legenda permessi: **Pubblico** = nessun login; **Utente** = login richiesto (qua
 | GET | `/api/dashboard` | Admin | Indicatori generali e riempimento per laboratorio | 200 |
 
 Le immagini sono servite come file statici: `GET http://localhost:3001/immagini/<nome-file>` (es. `/immagini/pumo.jpg`).
+
+### Caricamento delle immagini
+
+Dall'area Admin, i moduli "Nuova opera" e "Nuovo laboratorio" permettono di allegare una foto. Il client invia i dati come `multipart/form-data` (oggetto `FormData`) e il server li legge con il middleware **multer** (`server/middleware/upload.js`).
+
+| Regola | Valore |
+| --- | --- |
+| Nome del campo file | `immagine` (un solo file per richiesta) |
+| Formati ammessi | JPG, PNG, WEBP |
+| Dimensione massima | 2 MB |
+| Dove finisce il file | `server/public/immagini/`, con un nome univoco generato dal server (`<timestamp>-<uuid>.<estensione>`) |
+| Cosa finisce nel database | solo il percorso pubblico, es. `/immagini/1797779925582-59ae....png`, nella colonna `immagine` |
+
+| Errore | Codice | Messaggio |
+| --- | --- | --- |
+| File oltre 2 MB | 413 | `L'immagine supera il limite di 2MB` |
+| Formato non ammesso | 400 | `Sono ammesse solo immagini JPG, PNG, WEBP` |
+| Campo file con nome diverso da `immagine` | 400 | `Upload non valido: Unexpected field` |
+
+Se i dati del modulo non sono validi, il server cancella la foto appena caricata, così sul disco non restano file orfani.
 
 ---
 
@@ -309,6 +331,11 @@ I test si possono eseguire in tre modi: **dall'interfaccia**, con **VS Code REST
 | T15 | Accedi come `admin@ceramica.it` / `admin123` → Admin | Dashboard con indicatori, elenco prenotazioni, moduli di inserimento |
 | T16 | Da Admin inserire un laboratorio futuro | Compare nella pagina Laboratori |
 | T17 | Da Admin inserire un'opera | Compare nel catalogo |
+| T18 | Da Admin inserire un'opera con una foto JPG sotto i 2 MB | Compare nel catalogo con la foto; il file è in `server/public/immagini` |
+| T19 | Da Admin inserire un laboratorio con una foto PNG | Compare nella pagina Laboratori con la foto |
+| T20 | Allegare una foto oltre i 2 MB | Errore "L'immagine supera il limite di 2MB" (413), nessun file salvato |
+| T21 | Allegare un file non immagine (es. PDF, scegliendo "Tutti i file" nella finestra) | Errore "Sono ammesse solo immagini JPG, PNG, WEBP" (400) |
+| T22 | Inserire un laboratorio con foto ma con 0 posti | Errore "I posti devono essere almeno 1" (400); il numero di file in `server/public/immagini` non cambia |
 
 ### 7.2 Test con VS Code REST Client
 
@@ -357,7 +384,14 @@ curl -s -i -b cookie.txt $B/dashboard
 curl -s -c admin.txt -X POST $B/auth/login -H "Content-Type: application/json" \
   -d '{"email":"admin@ceramica.it","password":"admin123"}'
 curl -s -b admin.txt $B/dashboard
+
+# Opera con foto (multipart/form-data, opzione -F) -> 201
+curl -s -i -b admin.txt -X POST $B/opere \
+  -F titolo="Vaso di prova" -F autore_id=1 -F tecnica="Maiolica" \
+  -F immagine=@server/public/immagini/pumo.jpg
 ```
+
+Con `-F` curl costruisce da solo il corpo multipart e l'intestazione `Content-Type` con il boundary: non va aggiunto `-H "Content-Type: ..."`.
 
 Su Windows usare il Prompt dei comandi con `curl.exe` e sostituire gli apici singoli con doppi apici, facendo l'escape di quelli interni (`"{\"email\":\"...\"}"`), oppure usare REST Client.
 
@@ -393,7 +427,15 @@ wait
 | Dopo il riavvio del server si risulta scollegati | Le sessioni sono in memoria (MemoryStore) e si perdono al riavvio | Rifare il login (comportamento previsto in sviluppo) |
 | Errori di installazione di `bcrypt` | Modulo nativo: mancano gli strumenti di compilazione per la propria piattaforma | Aggiornare Node all'ultima LTS e ripetere `npm install`; su Windows installare i "Build Tools" di Visual Studio |
 | Immagini non visibili | Server non avviato o file mancante in `server/public/immagini` | Verificare `http://localhost:3001/immagini/pumo.jpg` |
+| Upload: "L'immagine supera il limite di 2MB" | Foto troppo pesante | Ridurre o comprimere l'immagine (es. esportarla in JPG o WEBP) |
+| Upload: "Sono ammesse solo immagini JPG, PNG, WEBP" | Formato diverso (es. HEIC delle foto iPhone) | Convertire la foto in JPG prima di caricarla |
 
 ---
 
-*Progetto didattico – Project Work 22, corso di laurea L-31.*
+<p align="center">
+  <a href="http://www.salvatorederoma.it"><img src="client/public/ICONA.svg" alt="Logo dell'autore" width="50" height="50"></a>
+</p>
+<p align="center">
+  <em>Progetto didattico – Project Work 22, corso di laurea L-31</em><br>
+  <a href="http://www.salvatorederoma.it">salvatorederoma.it</a> · <a href="https://github.com/Salvatore1712">GitHub</a>
+</p>
