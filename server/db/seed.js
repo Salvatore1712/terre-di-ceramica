@@ -50,7 +50,7 @@ async function seed() {
     await conn.execute(sqlLaboratori, ["Mani in argilla", "Laboratorio di tornio e modellazione", traGiorni(-20, 10), 120, 10, 25, "/immagini/tornio.jpg"])
     await conn.execute(sqlLaboratori, ["Mani in argilla", "Laboratorio di tornio e modellazione", traGiorni(5, 10), 120, 10, 25, "/immagini/tornio.jpg"])
     await conn.execute(sqlLaboratori, ["Decorare la maiolica", "Pittura a pennello su piastrelle smaltate", traGiorni(12, 9), 90, 8, 20, "/immagini/maiolica.png"])
-    await conn.execute(sqlLaboratori, ["Piccoli ceramisti", "Modellazione a mano libera per le scuole primarie", traGiorni(12, 9), 90, 25, 8, "/immagini/ceramisti.png"])
+    await conn.execute(sqlLaboratori, ["Piccoli ceramisti", "Modellazione a mano libera per le scuole primarie", traGiorni(12, 9), 90, 20, 8, "/immagini/ceramisti.png"])
     await conn.execute(sqlLaboratori, ["Visita guidata al museo", "Percorso guidato tra le opere della collezione", traGiorni(8, 10), 60, 20, 5, "/immagini/museo.png"])
     await conn.execute(sqlLaboratori, ["Mostra di maioliche blu", "Visita alla mostra di maioliche smaltate in blu", traGiorni(15, 17), 90, 20, 0, "/immagini/mostra.png"])
 

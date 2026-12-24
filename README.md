@@ -230,7 +230,7 @@ Le password sono salvate nel database solo come hash bcrypt (colonna `password_h
 | 1 | Mani in argilla | G − 20, ore 10 | 10 | 25 € | 5 | **già svolto**: serve per provare i feedback, non compare nell'elenco |
 | 2 | Mani in argilla | G + 5, ore 10 | 10 | 25 € | 9 | **1 solo posto libero**: serve per provare il "posti esauriti" |
 | 3 | Decorare la maiolica | G + 12, ore 9 | 8 | 20 € | 0 | |
-| 4 | Piccoli ceramisti | G + 12, ore 9 | 25 | 8 € | 0 | |
+| 4 | Piccoli ceramisti | G + 12, ore 9 | 20 | 8 € | 0 | |
 | 5 | Visita guidata al museo | G + 8, ore 10 | 20 | 5 € | 0 | |
 | 6 | Mostra di maioliche blu | G + 15, ore 17 | 20 | gratis | 0 | |
 
