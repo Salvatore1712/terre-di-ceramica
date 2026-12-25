@@ -41,7 +41,7 @@ router.post("/login", async (req, res)=> {
 
     //messaggio per email o password sbagliate senza dati in chiaro
     if(!utente || !(await bcrypt.compare(password ?? "", utente.password_hash))) {
-        return res.status(401).json({errore: "Emai o password con corrette"})
+        return res.status(401).json({errore: "Email o password con corrette"})
     }
 
     req.session.utente = {id:utente.id, nome: utente.nome, ruolo: utente.ruolo}
