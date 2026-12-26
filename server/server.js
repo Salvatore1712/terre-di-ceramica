@@ -11,8 +11,6 @@ const PORT = 3001
 
 app.use(express.json()) //express.json per la lettura del corpo delle richieste
 
-
-
 app.use( 
     session({
         secret: process.env.SESSION_SECRET, //firma il coockie
@@ -21,9 +19,8 @@ app.use(
         cookie: {httpOnly:true, maxAge: 1000*60*60*2} // solo 2 ore
 }))
 
-//Middw per raggiungere le immagini con PATH
+//Middwr per raggiungere le immagini con PATH
 app.use("/immagini", express.static(path.join(__dirname, "public", "immagini")))
-
 
 // Middleware di logger richieste
 app.use("/", (req, res, next)=> {

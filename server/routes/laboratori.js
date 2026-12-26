@@ -10,8 +10,13 @@ const router = express.Router()
 
 // SQL laboratorio con posti già preotati e quelli liberi
 const SELECT_LABORATORI = 
-    `SELECT laboratori.*, COALESCE(SUM(prenotazioni.partecipanti), 0) AS posti_prenotati, laboratori.posti_totali - COALESCE(SUM(prenotazioni.partecipanti), 0) AS posti_liberi 
-    FROM laboratori LEFT JOIN prenotazioni ON prenotazioni.laboratorio_id = laboratori.id AND prenotazioni.stato = 'confermata'`;
+    `SELECT laboratori.*, 
+    COALESCE(SUM(prenotazioni.partecipanti), 0) AS posti_prenotati, 
+    laboratori.posti_totali - COALESCE(SUM(prenotazioni.partecipanti), 0) 
+    AS posti_liberi 
+    FROM laboratori 
+    LEFT JOIN prenotazioni ON prenotazioni.laboratorio_id = laboratori.id 
+    AND prenotazioni.stato = 'confermata'`;
 
 // GET /api/laboratori: solo quelli futuri ordinati per data
 router.get("/", async (req, res) => {
@@ -26,7 +31,8 @@ router.get("/", async (req, res) => {
 
 // GET /api/laboratori/:id. ricerca per id laboratorio
 router.get("/:id", async (req, res) => {
-    const [righe] = await db.execute(SELECT_LABORATORI + `WHERE laboratori.id = ? GROUP BY laboratori.id`, [req.params.id])
+    const [righe] = await db.execute(SELECT_LABORATORI + `
+        WHERE laboratori.id = ? GROUP BY laboratori.id`, [req.params.id])
     //se nessun laboratorio con id trovato
     if(righe.length === 0) {
         return res.status(404).json({errore: "Labotratorio non trovato"})

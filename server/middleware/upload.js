@@ -13,7 +13,7 @@ const TIPI_AMMESSI = {
     "image/webp": ".webp"
 }
 
-// dove e con che nome salva il file
+// dove e con quale nome salva il file
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, CARTELLA),
     filename: (req, file, cb) => {
