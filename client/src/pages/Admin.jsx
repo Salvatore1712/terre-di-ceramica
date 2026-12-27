@@ -137,22 +137,25 @@ export default function Admin () {
 
             {/* Tutte le prenotazioni */}
             <h2>Prenotazioni</h2>
-            <table className="tabella">
-                <thead>
-                    <tr><th>Laboratorio</th><th>Data</th><th>Cliente</th><th>Persone</th><th>Stato</th></tr>
-                </thead>
-                <tbody>
-                    {prenotazioni.map((p) => (
-                        <tr key={p.id}>
-                            <td>{p.titolo}</td>
-                            <td>{formatoData(p.data_ora)}</td>
-                            <td>{p.nome} {p.cognome}</td>
-                            <td>{p.partecipanti}</td>
-                            <td>{p.stato}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div className="tabella scorrevole">
+                <table className="tabella">
+                    <thead>
+                        <tr><th>Laboratorio</th><th>Data</th><th>Cliente</th><th>Persone</th><th>Stato</th></tr>
+                    </thead>
+                    <tbody>
+                        {prenotazioni.map((p) => (
+                            <tr key={p.id}>
+                                <td>{p.titolo}</td>
+                                <td>{formatoData(p.data_ora)}</td>
+                                <td>{p.nome} {p.cognome}</td>
+                                <td>{p.partecipanti}</td>
+                                <td>{p.stato}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            
         </section>
     )
 }

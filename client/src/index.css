@@ -497,6 +497,22 @@ img {
     color: var(--blu);
 }
 
+.tabella-scorrevole {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    box-shadow: var(--ombra);
+}
+
+.tabella-scorrevole .tabella {
+    min-width: 640px;
+    box-shadow: none;
+}
+
+.tabella td:nth-child(2) {
+    white-space: nowrap;
+}
+
 /* ===== Footer ===== */
 .footer {
     background: var(--blu-footer);
