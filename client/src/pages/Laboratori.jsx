@@ -16,11 +16,8 @@ export default function Laboratori() {
             <p>Scegli un laboratorio e prenota il tuo posto con il maestro ceramista.</p>
             <div className="griglia">
                 {laboratori.map((lab) => (
-                    <div key={lab.id}>
+                    <div key={lab.id} className='griglia-voce'>
                         <LaboratorioCard laboratorio={lab} />
-                        <p className="nota">
-                            {formatoData(lab.data_ora)} · {lab.posti_liberi > 0 ? `${lab.posti_liberi} posti liberi` : 'Completo'}
-                        </p>
                     </div>
                 ))}
             </div>
