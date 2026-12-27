@@ -42,8 +42,9 @@ async function seed() {
     const sqlOpere = `INSERT INTO opere (titolo, autore_id, anno, tecnica, descrizione, immagine, in_evidenza) VALUES (?, ?, ?, ?, ?, ?, ?)`
     await conn.execute(sqlOpere, ["Pumo tradizionale", 1, 2019, "Maiolica smaltata", "Il bocciolo portafortuna della tradizione pugliese", "/immagini/pumo.jpg", true])
     await conn.execute(sqlOpere, ["Testa di donna", 2, 2021, "Maiolica dipinta a mano", "Testa decorativa con corona di fiori gialli e blu", "/immagini/testa.jpg", true])
-    await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservale l'olio", "/immagini/capasa.png", false])
+    await conn.execute(sqlOpere, ["Capasa da olio", 3, 1978, "Terracotta invetriata", "Grande contenitore per conservare l'olio", "/immagini/capasa.png", false])
     await conn.execute(sqlOpere, ["Piatto con gallo", 2, 2015, "Maiolica dipinta a mano", "Piatto da parete con famoso gallo Grottagliese", "/immagini/piatto.png", false])
+    await conn.execute(sqlOpere, ["Presepe in ceramica", 1, 1995, "Elaborato in argilla", "Rappresentazione del presepe contestualizzato a Grottaglie", "/immagini/presepe-grottaglie.jpg", false])
 
     // 5) LABORATORI: il prtimo laboratorio è nel passato per provare i feedback!
     const sqlLaboratori = `INSERT INTO laboratori (titolo, descrizione, data_ora, durata_minuti, posti_totali, prezzo, immagine) VALUES (?, ?, ?, ?, ?, ?, ?)`
