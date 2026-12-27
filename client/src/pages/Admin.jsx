@@ -58,10 +58,10 @@ export default function Admin () {
             {/* 1. Indicatori dati */}
             <div className="kpi">
                 <div><strong>{tot.riempimento}%</strong>Riempimento posti</div>
-                <div><strong>{tot.prenotazioni}%</strong>Prenotazioni</div>
-                <div><strong>{tot.partecipanti}%</strong>Partecipanti</div>
+                <div><strong>{tot.prenotazioni}</strong>Prenotazioni</div>
+                <div><strong>{tot.partecipanti}</strong>Partecipanti</div>
                 <div><strong>{tot.voto_medio ?? "-"}%</strong>Voto medio</div>
-                <div><strong>{tot.opere}%</strong>Opere</div>
+                <div><strong>{tot.opere}</strong>Opere</div>
             </div>
 
             <h2>Riempimento per laboratorio</h2>

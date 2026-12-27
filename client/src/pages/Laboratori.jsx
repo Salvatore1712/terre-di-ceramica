@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { LaboratorioCard } from '../components/Card.jsx';
-import { formatoData } from '../formato.js';
 
 
 export default function Laboratori() {
